@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa de Entradas · FCEyT — UNSE</title>
+<meta name="claude:search" content="Formulario público de Mesa de Entradas de la Facultad de Ciencias Exactas y Tecnologías de la UNSE. Permite a docentes, estudiantes y externos iniciar un trámite eligiendo su tipo y cargando sus datos de contacto, y devuelve un número de trámite de seguimiento. Página institucional de carga de trámites.">
+<style>
+  :root {
+    color-scheme: light dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    --azul: #1a3a5c;
+    --azul-claro: #2d5a8c;
+    --fondo: #eef1f4;
+    --tarjeta: #ffffff;
+    --texto: #1f2933;
+    --texto-sec: #5a6b7b;
+    --borde: #d4dce4;
+    --borde-foco: #2d5a8c;
+    --campo-fondo: #ffffff;
+    --ok-fondo: #e8f5e9;
+    --ok-borde: #2e7d32;
+    --ok-texto: #1b5e20;
+    --mal-fondo: #ffebee;
+    --mal-borde: #c62828;
+    --mal-texto: #b71c1c;
+    --avi-fondo: #fff8e1;
+    --avi-borde: #f9a825;
+    --avi-texto: #795548;
+    --sombra: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+    --req: #c62828;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --fondo: #0f1620;
+      --tarjeta: #18222e;
+      --texto: #e6edf3;
+      --texto-sec: #9aabbc;
+      --borde: #2a3744;
+      --borde-foco: #4a86c8;
+      --campo-fondo: #0f1620;
+      --azul: #0d2847;
+      --azul-claro: #4a86c8;
+      --ok-fondo: #0f2a14;
+      --ok-texto: #a5d6a7;
+      --mal-fondo: #2a0f12;
+      --mal-texto: #ef9a9a;
+      --avi-fondo: #2a2410;
+      --avi-texto: #ffcc80;
+      --sombra: 0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --req: #ef9a9a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fondo: #0f1620;
+    --tarjeta: #18222e;
+    --texto: #e6edf3;
+    --texto-sec: #9aabbc;
+    --borde: #2a3744;
+    --borde-foco: #4a86c8;
+    --campo-fondo: #0f1620;
+    --azul: #0d2847;
+    --azul-claro: #4a86c8;
+    --ok-fondo: #0f2a14;
+    --ok-texto: #a5d6a7;
+    --mal-fondo: #2a0f12;
+    --mal-texto: #ef9a9a;
+    --avi-fondo: #2a2410;
+    --avi-texto: #ffcc80;
+    --sombra: 0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --req: #ef9a9a;
+  }
+
+  * { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--azul);
+    z-index: 10;
+  }
+
+  header {
+    background: var(--azul);
+    color: #fff;
+    padding: 22px 20px;
+  }
+  .header-inner { max-width: 720px; margin: 0 auto; }
+  header .uni { font-size: 12px; letter-spacing: 1px; opacity: .8; }
+  header .fac { font-size: 19px; font-weight: 600; margin-top: 3px; }
+  header .mesa { font-size: 14px; color: #8fb4d9; margin-top: 2px; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 20px; }
+
+  .intro {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--texto-sec);
+    box-shadow: var(--sombra);
+  }
+  .intro strong { color: var(--texto); }
+
+  .tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: var(--sombra);
+  }
+
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--texto); }
+  .sub { font-size: 14px; color: var(--texto-sec); margin: 0 0 20px; }
+
+  fieldset {
+    border: 0;
+    border-top: 1px solid var(--borde);
+    padding: 18px 0 0;
+    margin: 18px 0 0;
+  }
+  fieldset:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  legend {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--azul-claro);
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .campo { display: flex; flex-direction: column; }
+  .campo.ancho { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  label { font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 5px; }
+  label .req { color: var(--req); }
+  .ayuda { font-size: 12px; color: var(--texto-sec); margin-top: 4px; }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--campo-fondo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 10px 12px;
+    width: 100%;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--borde-foco);
+    box-shadow: 0 0 0 3px rgba(45,90,140,.15);
+  }
+  textarea { resize: vertical; min-height: 92px; }
+  input.err, select.err, textarea.err { border-color: var(--mal-borde); }
+
+  .contador { font-size: 12px; color: var(--texto-sec); text-align: right; margin-top: 4px; }
+
+  .acciones { margin-top: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 28px;
+    cursor: pointer;
+    transition: background .15s, opacity .15s;
+  }
+  button.primario { background: var(--azul-claro); color: #fff; }
+  button.primario:hover { background: var(--azul); }
+  button.primario:disabled { opacity: .55; cursor: default; }
+  button.neutro { background: transparent; color: var(--azul-claro); border: 1px solid var(--borde); }
+
+  .nota-legal {
+    font-size: 12px;
+    color: var(--texto-sec);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borde);
+    line-height: 1.6;
+  }
+
+  .aviso {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    display: none;
+  }
+  .aviso.visible { display: block; }
+  .aviso.mal { background: var(--mal-fondo); color: var(--mal-texto); border: 1px solid var(--mal-borde); }
+
+  .lista-errores { margin: 8px 0 0; padding-left: 20px; }
+  .lista-errores li { margin: 2px 0; }
+
+  /* Pantalla de éxito */
+  .exito { text-align: center; padding: 20px 10px; }
+  .exito .check {
+    width: 64px; height: 64px; line-height: 64px;
+    background: var(--ok-fondo); color: var(--ok-borde);
+    border-radius: 50%; margin: 0 auto 18px; font-size: 34px;
+  }
+  .exito h2 { margin: 0 0 8px; color: var(--azul-claro); font-size: 22px; }
+  .exito p { color: var(--texto-sec); font-size: 15px; margin: 0 0 20px; }
+  .nro-caja {
+    background: var(--ok-fondo);
+    border: 1px solid var(--ok-borde);
+    border-radius: 10px;
+    padding: 22px;
+    margin: 0 auto 22px;
+    max-width: 360px;
+  }
+  .nro-caja .et { font-size: 12px; letter-spacing: 1px; color: var(--ok-texto); opacity: .85; }
+  .nro-caja .nro {
+    font-size: 30px; font-weight: 700; color: var(--ok-texto);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    margin-top: 8px; word-break: break-all;
+  }
+  .exito .detalle { font-size: 14px; color: var(--texto-sec); margin-bottom: 24px; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-sec);
+    padding: 24px 20px 32px;
+  }
+
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="uni">UNIVERSIDAD NACIONAL DE SANTIAGO DEL ESTERO</div>
+    <div class="fac">Facultad de Ciencias Exactas y Tecnologías</div>
+    <div class="mesa">Mesa de Entradas · Presentación de trámites</div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= FORMULARIO ================= -->
+  <div id="pantalla-form">
+    <div class="intro">
+      Complete este formulario para iniciar un trámite ante la Facultad. Al finalizar recibirá un
+      <strong>número de seguimiento</strong> con el que podrá consultar su estado. Los campos marcados
+      con <span style="color:var(--req)">*</span> son obligatorios.
+    </div>
+
+    <div class="tarjeta">
+      <h1>Nuevo trámite</h1>
+      <p class="sub">Docentes, no docentes, estudiantes, graduados y público en general.</p>
+
+      <div id="aviso" class="aviso mal"></div>
+
+      <form id="form" novalidate>
+        <!-- TRÁMITE -->
+        <fieldset>
+          <legend>Trámite</legend>
+          <div class="grid">
+            <div class="campo ancho">
+              <label for="tipo">Tipo de trámite <span class="req">*</span></label>
+              <select id="tipo" name="tipo">
+                <option value="">— elegir —</option>
+              </select>
+              <div class="ayuda" id="tipoAyuda"></div>
+            </div>
+            <div class="campo ancho">
+              <label for="asunto">Asunto <span class="req">*</span></label>
+              <input id="asunto" name="asunto" maxlength="200" placeholder="Resumen breve del trámite">
+              <div class="contador"><span id="cntAsunto">0</span>/200</div>
+            </div>
+            <div class="campo ancho">
+              <label for="detalle">Descripción / detalle <span class="req">*</span></label>
+              <textarea id="detalle" name="detalle" maxlength="2000"
+                placeholder="Describa su solicitud con el mayor detalle posible."></textarea>
+              <div class="contador"><span id="cntDetalle">0</span>/2000</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SOLICITANTE -->
+        <fieldset>
+          <legend>Datos del solicitante</legend>
+          <div class="grid">
+            <div class="campo ancho">
+              <label for="claustro">Condición <span class="req">*</span></label>
+              <select id="claustro" name="claustro">
+                <option value="">— elegir —</option>
+                <option value="DOCENTE">Docente</option>
+                <option value="NODOCENTE">No docente</option>
+                <option value="ESTUDIANTE">Estudiante</option>
+                <option value="GRADUADO">Graduado</option>
+                <option value="EXTERNO">Externo / Público general</option>
+              </select>
+            </div>
+            <div class="campo ancho">
+              <label for="nombre">Apellido y nombre <span class="req">*</span></label>
+              <input id="nombre" name="nombre" maxlength="200" placeholder="Pérez, Juan Carlos">
+            </div>
+            <div class="campo">
+              <label for="dni">DNI <span class="req">*</span></label>
+              <input id="dni" name="dni" inputmode="numeric" maxlength="11"
+                placeholder="Sin puntos ni guiones">
+            </div>
+            <div class="campo">
+              <label for="legajo">Legajo</label>
+              <input id="legajo" name="legajo" maxlength="20" placeholder="Si corresponde">
+            </div>
+            <div class="campo">
+              <label for="email">Correo electrónico <span class="req">*</span></label>
+              <input id="email" name="email" type="email" maxlength="150"
+                placeholder="nombre@correo.com">
+              <div class="ayuda">Allí recibirá el acuse y las novedades del trámite.</div>
+            </div>
+            <div class="campo">
+              <label for="celular">Teléfono / celular <span class="req">*</span></label>
+              <input id="celular" name="celular" inputmode="tel" maxlength="40"
+                placeholder="Ej. 385 4...">
+            </div>
+            <div class="campo ancho" id="campoCarrera">
+              <label for="carrera">Carrera</label>
+              <input id="carrera" name="carrera" maxlength="150"
+                placeholder="Solo si es estudiante o graduado">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- DECLARACIÓN -->
+        <fieldset>
+          <legend>Declaración</legend>
+          <div class="campo">
+            <label class="check" style="display:flex;align-items:flex-start;gap:10px;font-weight:normal;font-size:14px">
+              <input type="checkbox" id="declara" style="width:auto;margin-top:3px">
+              <span>Declaro bajo juramento que los datos consignados son correctos y que la
+              documentación que oportunamente presente es auténtica. <span class="req">*</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button type="submit" class="primario" id="btnEnviar">Presentar trámite</button>
+          <button type="button" class="neutro" id="btnLimpiar">Limpiar</button>
+        </div>
+
+        <div class="nota-legal">
+          <strong>Importante:</strong> la recepción de este formulario no constituye ingreso formal
+          hasta su asiento en el sistema oficial de la Facultad. Mesa de Entradas revisará su
+          presentación durante el horario administrativo y le asignará el número de expediente
+          correspondiente, del que será notificado por correo electrónico.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ÉXITO ================= -->
+  <div id="pantalla-exito" class="oculto">
+    <div class="tarjeta">
+      <div class="exito">
+        <div class="check">&#10003;</div>
+        <h2>Trámite presentado correctamente</h2>
+        <p id="exitoMsg">Guarde este número para hacer el seguimiento de su trámite.</p>
+        <div class="nro-caja">
+          <div class="et">NÚMERO DE TRÁMITE</div>
+          <div class="nro" id="exitoNro">—</div>
+        </div>
+        <div class="detalle" id="exitoDet"></div>
+        <button type="button" class="primario" id="btnOtro">Presentar otro trámite</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Facultad de Ciencias Exactas y Tecnologías — UNSE<br>
+  Av. Belgrano (S) 1912, Santiago del Estero
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================= CONFIGURACIÓN ======================= */
+  var ENDPOINT = "https://n8n.ditomatto.com.ar/api/me02-iniciar";
+  var ORIGEN = "Formulario web público";
+
+  /* Lista fija de tipos. codigo = lo que espera me02-iniciar (tipo_codigo).
+     Tomada de me.tipo_tramite (solo activos). Debe coincidir exacto. */
+  var TIPOS = [
+    { grupo: "Trámites académicos", items: [
+      { cod: "EQUIVALENCIA",    nombre: "Equivalencia de materias" },
+      { cod: "CURSADO_SIMULT",  nombre: "Cursado simultáneo" },
+      { cod: "INSC_FUERA_TERM", nombre: "Inscripción fuera de término" },
+      { cod: "MESA_ESPECIAL",   nombre: "Mesa especial" },
+      { cod: "PRORROGA_TFG",    nombre: "Prórroga de presentación de TFG" },
+      { cod: "PPS",             nombre: "Inicio de PPS" },
+      { cod: "REVALIDA",        nombre: "Reválida" }
+    ]},
+    { grupo: "Viajes y salidas", items: [
+      { cod: "AUTORIZ_VIAJE",   nombre: "Autorización de viaje" },
+      { cod: "SALIDA_TECNICA",  nombre: "Salida técnica" }
+    ]},
+    { grupo: "Administrativos / económicos", items: [
+      { cod: "PAGO_FACTURA",    nombre: "Pago de factura" },
+      { cod: "VIATICOS",        nombre: "Viáticos" },
+      { cod: "AUSPICIO",        nombre: "Auspicio institucional" }
+    ]},
+    { grupo: "Notas y notificaciones", items: [
+      { cod: "NOTA_GENERICA",   nombre: "Nota general" },
+      { cod: "NOTIF_RESOLUCION", nombre: "Notificación de resolución de decanato" }
+    ]}
+  ];
+
+  /* Ayuda contextual opcional por tipo. */
+  var AYUDA = {
+    "EQUIVALENCIA": "Suele requerir certificado analítico y programas de las materias.",
+    "PRORROGA_TFG": "Indique el motivo de la prórroga y la nueva fecha estimada.",
+    "VIATICOS":     "Detalle destino, fechas y concepto.",
+    "PAGO_FACTURA": "Adjunte oportunamente la factura y la documentación de respaldo."
+  };
+
+  /* ======================= UTILIDADES ======================= */
+  function $(id) { return document.getElementById(id); }
+
+  function avisar(texto, errores) {
+    var a = $("aviso");
+    var html = "<strong>" + texto + "</strong>";
+    if (errores && errores.length) {
+      html += '<ul class="lista-errores">' +
+        errores.map(function (e) { return "<li>" + e + "</li>"; }).join("") + "</ul>";
+    }
+    a.innerHTML = html;
+    a.classList.add("visible");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function limpiarAviso() { $("aviso").classList.remove("visible"); }
+
+  function dia(v) {
+    if (!v) return "";
+    var s = String(v).slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.split("-").reverse().join("/") : String(v);
+  }
+
+  /* ======================= POBLAR TIPOS ======================= */
+  function poblarTipos() {
+    var sel = $("tipo");
+    TIPOS.forEach(function (g) {
+      var og = document.createElement("optgroup");
+      og.label = g.grupo;
+      g.items.forEach(function (t) {
+        var o = document.createElement("option");
+        o.value = t.cod;
+        o.textContent = t.nombre;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+  }
+
+  /* ======================= VALIDACIÓN ======================= */
+  function validar() {
+    var errores = [];
+    [].forEach.call(document.querySelectorAll(".err"), function (el) { el.classList.remove("err"); });
+
+    function req(id, etiqueta) {
+      var el = $(id), v = (el.value || "").trim();
+      if (!v) { errores.push("Falta completar: " + etiqueta + "."); el.classList.add("err"); return null; }
+      return v;
+    }
+
+    var tipo = req("tipo", "Tipo de trámite");
+    var asunto = req("asunto", "Asunto");
+    var detalle = req("detalle", "Descripción");
+    var claustro = req("claustro", "Condición");
+    var nombre = req("nombre", "Apellido y nombre");
+    var dni = req("dni", "DNI");
+    var email = req("email", "Correo electrónico");
+    var celular = req("celular", "Teléfono");
+
+    if (asunto && asunto.length < 5) {
+      errores.push("El asunto es demasiado breve."); $("asunto").classList.add("err");
+    }
+    if (detalle && detalle.length < 20) {
+      errores.push("La descripción debe tener al menos 20 caracteres."); $("detalle").classList.add("err");
+    }
+    if (dni && !/^\d{7,9}$/.test(dni.replace(/\D/g, ""))) {
+      errores.push("El DNI debe tener entre 7 y 9 dígitos."); $("dni").classList.add("err");
+    }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      errores.push("El correo electrónico no tiene un formato válido."); $("email").classList.add("err");
+    }
+    if (celular && celular.replace(/\D/g, "").length < 8) {
+      errores.push("El teléfono no parece válido."); $("celular").classList.add("err");
+    }
+    if (!$("declara").checked) {
+      errores.push("Debe aceptar la declaración jurada para continuar.");
+    }
+
+    return errores;
+  }
+
+  /* ======================= ENVÍO ======================= */
+  function enviar() {
+    limpiarAviso();
+    var errores = validar();
+    if (errores.length) {
+      avisar("Revise los siguientes campos:", errores);
+      return;
+    }
+
+    var btn = $("btnEnviar");
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+
+    var payload = {
+      tipo_codigo: $("tipo").value,
+      solicitante_tipo: $("claustro").value,
+      apellido_nombre: $("nombre").value.trim(),
+      dni: $("dni").value.replace(/\D/g, ""),
+      email: $("email").value.trim().toLowerCase(),
+      celular: $("celular").value.trim(),
+      legajo: $("legajo").value.trim() || null,
+      carrera: $("carrera").value.trim() || null,
+      asunto: $("asunto").value.trim(),
+      detalle: $("detalle").value.trim(),
+      origen_presentacion: ORIGEN
+    };
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var datos;
+        try { datos = txt ? JSON.parse(txt) : {}; }
+        catch (e) { throw new Error("El servidor respondió de forma inesperada. Intente más tarde."); }
+        if (!r.ok || datos.ok === false || datos.error) {
+          throw new Error(datos.mensaje || datos.error || ("Error del servidor (" + r.status + ")."));
+        }
+        var d = Array.isArray(datos) ? (datos[0] && datos[0].json ? datos[0].json : datos[0]) : datos;
+        mostrarExito(d);
+      });
+    }).catch(function (e) {
+      if (e instanceof TypeError) {
+        avisar("No se pudo contactar con el servidor. Verifique su conexión e intente nuevamente.");
+      } else {
+        avisar(e.message);
+      }
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "Presentar trámite";
+    });
+  }
+
+  function mostrarExito(d) {
+    $("exitoNro").textContent = d && d.nro_tramite ? d.nro_tramite : "(ver correo)";
+    if (d && d.mensaje) $("exitoMsg").textContent = d.mensaje;
+    var det = [];
+    if (d && d.fecha_limite) det.push("Plazo estimado de resolución: " + dia(d.fecha_limite) + ".");
+    det.push("Le enviamos un acuse de recibo a su correo electrónico.");
+    $("exitoDet").textContent = det.join(" ");
+    $("pantalla-form").classList.add("oculto");
+    $("pantalla-exito").classList.remove("oculto");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function reiniciar() {
+    $("form").reset();
+    $("cntAsunto").textContent = "0";
+    $("cntDetalle").textContent = "0";
+    $("tipoAyuda").textContent = "";
+    [].forEach.call(document.querySelectorAll(".err"), function (el) { el.classList.remove("err"); });
+    $("pantalla-exito").classList.add("oculto");
+    $("pantalla-form").classList.remove("oculto");
+    limpiarAviso();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ======================= EVENTOS ======================= */
+  function contador(idInput, idCnt) {
+    var el = $(idInput);
+    el.addEventListener("input", function () { $(idCnt).textContent = el.value.length; });
+  }
+
+  function iniciar() {
+    poblarTipos();
+    contador("asunto", "cntAsunto");
+    contador("detalle", "cntDetalle");
+
+    $("tipo").addEventListener("change", function () {
+      $("tipoAyuda").textContent = AYUDA[this.value] || "";
+    });
+
+    $("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      enviar();
+    });
+    $("btnLimpiar").addEventListener("click", reiniciar);
+    $("btnOtro").addEventListener("click", reiniciar);
+  }
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", iniciar);
+  else
+    iniciar();
+})();
+</script>
+</body>
+</html>
