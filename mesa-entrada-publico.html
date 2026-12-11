@@ -4,78 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mesa de Entradas · FCEyT — UNSE</title>
-<meta name="claude:search" content="Formulario público de Mesa de Entradas de la Facultad de Ciencias Exactas y Tecnologías de la UNSE. Permite a docentes, estudiantes y externos iniciar un trámite eligiendo su tipo y cargando sus datos de contacto, y devuelve un número de trámite de seguimiento. Página institucional de carga de trámites.">
+<meta name="claude:search" content="Portal público de Mesa de Entradas de la Facultad de Ciencias Exactas y Tecnologías de la UNSE. Permite a docentes, estudiantes, graduados y externos iniciar un trámite con documentación adjunta y consultar el estado y los pasos de un trámite ya presentado con su número de seguimiento.">
 <style>
   :root {
     color-scheme: light dark;
     box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
 
-    --azul: #1a3a5c;
-    --azul-claro: #2d5a8c;
-    --fondo: #eef1f4;
-    --tarjeta: #ffffff;
-    --texto: #1f2933;
-    --texto-sec: #5a6b7b;
-    --borde: #d4dce4;
-    --borde-foco: #2d5a8c;
+    /* Identidad institucional FCEyT-UNSE */
+    --azul:        #16365c;
+    --azul-med:    #1f4e85;
+    --azul-claro:  #2d6cb5;
+    --celeste:     #e7eff8;
+    --dorado:      #c9a23f;
+    --verde:       #2e7d47;
+
+    --fondo:       #eef2f6;
+    --tarjeta:     #ffffff;
+    --texto:       #1c2733;
+    --texto-sec:   #5a6b7b;
+    --borde:       #d4dce4;
+    --borde-foco:  #2d6cb5;
     --campo-fondo: #ffffff;
-    --ok-fondo: #e8f5e9;
-    --ok-borde: #2e7d32;
-    --ok-texto: #1b5e20;
-    --mal-fondo: #ffebee;
-    --mal-borde: #c62828;
-    --mal-texto: #b71c1c;
-    --avi-fondo: #fff8e1;
-    --avi-borde: #f9a825;
-    --avi-texto: #795548;
-    --sombra: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+
+    --ok-fondo:  #e8f5ec;  --ok-borde:  #2e7d47;  --ok-texto:  #1b5e2a;
+    --mal-fondo: #fdecec;  --mal-borde: #c62828;  --mal-texto: #a91d1d;
+    --avi-fondo: #fff7e6;  --avi-borde: #d9a521;  --avi-texto: #7a5a12;
+    --neu-fondo: #eef1f4;  --neu-texto: #44515f;
+
+    --sombra:   0 1px 2px rgba(16,40,70,.06), 0 10px 30px rgba(16,40,70,.08);
+    --sombra-sm: 0 1px 3px rgba(16,40,70,.1);
     --req: #c62828;
+    --radio: 12px;
   }
   :root:not([data-theme="light"]) {
     @media (prefers-color-scheme: dark) {
-      --fondo: #0f1620;
-      --tarjeta: #18222e;
-      --texto: #e6edf3;
-      --texto-sec: #9aabbc;
-      --borde: #2a3744;
-      --borde-foco: #4a86c8;
-      --campo-fondo: #0f1620;
-      --azul: #0d2847;
-      --azul-claro: #4a86c8;
-      --ok-fondo: #0f2a14;
-      --ok-texto: #a5d6a7;
-      --mal-fondo: #2a0f12;
-      --mal-texto: #ef9a9a;
-      --avi-fondo: #2a2410;
-      --avi-texto: #ffcc80;
-      --sombra: 0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --azul: #0e2947; --azul-med: #1c426f; --azul-claro: #4a8fd4;
+      --celeste: #14243a; --dorado: #d8b659; --verde: #4caf6a;
+      --fondo: #0d141d; --tarjeta: #16212e; --texto: #e6edf3;
+      --texto-sec: #9aabbc; --borde: #28384a; --borde-foco: #4a8fd4;
+      --campo-fondo: #0d141d;
+      --ok-fondo: #0f2a18; --ok-texto: #a5d6b4;
+      --mal-fondo: #2c1012; --mal-texto: #ef9a9a;
+      --avi-fondo: #2a2410; --avi-texto: #ffd27a;
+      --neu-fondo: #1b2733; --neu-texto: #b4c2d0;
+      --sombra: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.3);
+      --sombra-sm: 0 1px 3px rgba(0,0,0,.4);
       --req: #ef9a9a;
     }
   }
   :root[data-theme="dark"] {
-    --fondo: #0f1620;
-    --tarjeta: #18222e;
-    --texto: #e6edf3;
-    --texto-sec: #9aabbc;
-    --borde: #2a3744;
-    --borde-foco: #4a86c8;
-    --campo-fondo: #0f1620;
-    --azul: #0d2847;
-    --azul-claro: #4a86c8;
-    --ok-fondo: #0f2a14;
-    --ok-texto: #a5d6a7;
-    --mal-fondo: #2a0f12;
-    --mal-texto: #ef9a9a;
-    --avi-fondo: #2a2410;
-    --avi-texto: #ffcc80;
-    --sombra: 0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --azul: #0e2947; --azul-med: #1c426f; --azul-claro: #4a8fd4;
+    --celeste: #14243a; --dorado: #d8b659; --verde: #4caf6a;
+    --fondo: #0d141d; --tarjeta: #16212e; --texto: #e6edf3;
+    --texto-sec: #9aabbc; --borde: #28384a; --borde-foco: #4a8fd4;
+    --campo-fondo: #0d141d;
+    --ok-fondo: #0f2a18; --ok-texto: #a5d6b4;
+    --mal-fondo: #2c1012; --mal-texto: #ef9a9a;
+    --avi-fondo: #2a2410; --avi-texto: #ffd27a;
+    --neu-fondo: #1b2733; --neu-texto: #b4c2d0;
+    --sombra: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.3);
+    --sombra-sm: 0 1px 3px rgba(0,0,0,.4);
     --req: #ef9a9a;
   }
 
   * { box-sizing: inherit; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
     margin: 0;
     background: var(--fondo);
@@ -83,318 +75,537 @@
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.55;
     font-size: 16px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto;
-    height: env(safe-area-inset-top, 0px);
-    background: var(--azul);
-    z-index: 10;
-  }
-
+  /* ===================== HEADER ===================== */
   header {
-    background: var(--azul);
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-med) 100%);
     color: #fff;
-    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
   }
-  .header-inner { max-width: 720px; margin: 0 auto; }
-  header .uni { font-size: 12px; letter-spacing: 1px; opacity: .8; }
-  header .fac { font-size: 19px; font-weight: 600; margin-top: 3px; }
-  header .mesa { font-size: 14px; color: #8fb4d9; margin-top: 2px; }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 180px; height: 180px;
+    background: var(--dorado);
+    opacity: .12;
+    transform: rotate(45deg);
+  }
+  .header-inner {
+    max-width: 780px; margin: 0 auto;
+    padding: 20px 20px;
+    display: flex; align-items: center; gap: 16px;
+    position: relative; z-index: 1;
+  }
+  .escudo {
+    width: 52px; height: 52px; flex: 0 0 52px;
+    border-radius: 10px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: var(--azul);
+    letter-spacing: .5px; line-height: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  .header-txt .uni { font-size: 11px; letter-spacing: 1.2px; opacity: .85; text-transform: uppercase; }
+  .header-txt .fac { font-size: 17px; font-weight: 650; margin-top: 2px; line-height: 1.2; }
+  .header-txt .mesa { font-size: 13px; color: #cfe0f2; margin-top: 2px; }
 
-  main { max-width: 720px; margin: 0 auto; padding: 20px; }
+  main { max-width: 780px; margin: 0 auto; padding: 22px 20px 40px; }
 
-  .intro {
+  /* ===================== PANTALLAS ===================== */
+  .pantalla { display: none; animation: fade .25s ease; }
+  .pantalla.activa { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .volver {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 0; cursor: pointer;
+    color: var(--azul-claro); font: inherit; font-size: 14px; font-weight: 600;
+    padding: 6px 0; margin-bottom: 14px;
+  }
+  .volver:hover { text-decoration: underline; }
+
+  /* ===================== BIENVENIDA ===================== */
+  .bienvenida-intro {
+    text-align: center; margin: 10px 0 28px;
+  }
+  .bienvenida-intro h1 { font-size: 24px; margin: 0 0 8px; color: var(--texto); }
+  .bienvenida-intro p { color: var(--texto-sec); font-size: 15px; margin: 0 auto; max-width: 560px; }
+
+  .opciones {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 580px) { .opciones { grid-template-columns: 1fr; } }
+
+  .opcion {
     background: var(--tarjeta);
     border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 16px 18px;
-    margin-bottom: 18px;
-    font-size: 14px;
-    color: var(--texto-sec);
-    box-shadow: var(--sombra);
+    border-radius: var(--radio);
+    padding: 28px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+    box-shadow: var(--sombra-sm);
   }
-  .intro strong { color: var(--texto); }
+  .opcion:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: var(--azul-claro); }
+  .opcion .ic {
+    width: 56px; height: 56px; margin: 0 auto 16px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .opcion.iniciar .ic { background: var(--celeste); }
+  .opcion.consultar .ic { background: var(--ok-fondo); }
+  .opcion .ic svg { width: 28px; height: 28px; }
+  .opcion.iniciar .ic svg { stroke: var(--azul-claro); }
+  .opcion.consultar .ic svg { stroke: var(--verde); }
+  .opcion h2 { font-size: 18px; margin: 0 0 6px; color: var(--texto); }
+  .opcion p { font-size: 14px; color: var(--texto-sec); margin: 0; }
+
+  .ayuda-pie {
+    margin-top: 28px; text-align: center;
+    font-size: 13px; color: var(--texto-sec);
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 16px 20px;
+  }
+  .ayuda-pie strong { color: var(--texto); }
+
+  /* ===================== TARJETAS / FORM ===================== */
+  .intro {
+    background: var(--celeste);
+    border-radius: var(--radio);
+    padding: 14px 18px; margin-bottom: 18px;
+    font-size: 14px; color: var(--azul);
+  }
+  :root[data-theme="dark"] .intro, :root:not([data-theme="light"]) .intro { color: #cfe0f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .intro { color: #cfe0f2; } }
 
   .tarjeta {
     background: var(--tarjeta);
     border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 22px;
+    border-radius: var(--radio);
+    padding: 24px;
     box-shadow: var(--sombra);
   }
 
-  h1 { font-size: 20px; margin: 0 0 4px; color: var(--texto); }
+  h1.titulo { font-size: 21px; margin: 0 0 4px; color: var(--texto); }
   .sub { font-size: 14px; color: var(--texto-sec); margin: 0 0 20px; }
 
-  fieldset {
-    border: 0;
-    border-top: 1px solid var(--borde);
-    padding: 18px 0 0;
-    margin: 18px 0 0;
-  }
+  fieldset { border: 0; border-top: 1px solid var(--borde); padding: 18px 0 0; margin: 18px 0 0; }
   fieldset:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
   legend {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--azul-claro);
-    padding: 0;
-    margin-bottom: 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; color: var(--azul-claro);
+    padding: 0; margin-bottom: 12px;
   }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .campo { display: flex; flex-direction: column; }
   .campo.ancho { grid-column: 1 / -1; }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
 
   label { font-size: 13px; font-weight: 600; color: var(--texto); margin-bottom: 5px; }
   label .req { color: var(--req); }
   .ayuda { font-size: 12px; color: var(--texto-sec); margin-top: 4px; }
 
   input, select, textarea {
-    font: inherit;
-    font-size: 15px;
-    color: var(--texto);
+    font: inherit; font-size: 15px; color: var(--texto);
     background: var(--campo-fondo);
     border: 1px solid var(--borde);
-    border-radius: 8px;
-    padding: 10px 12px;
-    width: 100%;
+    border-radius: 9px; padding: 10px 12px; width: 100%;
     transition: border-color .15s, box-shadow .15s;
   }
   input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--borde-foco);
-    box-shadow: 0 0 0 3px rgba(45,90,140,.15);
+    outline: none; border-color: var(--borde-foco);
+    box-shadow: 0 0 0 3px rgba(45,108,181,.16);
   }
   textarea { resize: vertical; min-height: 92px; }
   input.err, select.err, textarea.err { border-color: var(--mal-borde); }
-
   .contador { font-size: 12px; color: var(--texto-sec); text-align: right; margin-top: 4px; }
 
-  .acciones { margin-top: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  button {
-    font: inherit;
-    font-weight: 600;
-    font-size: 15px;
-    border: 0;
-    border-radius: 8px;
-    padding: 13px 28px;
-    cursor: pointer;
-    transition: background .15s, opacity .15s;
+  /* Zona de adjuntos */
+  .dropzone {
+    border: 2px dashed var(--borde);
+    border-radius: 10px; padding: 22px 16px;
+    text-align: center; cursor: pointer;
+    transition: border-color .15s, background .15s;
+    background: var(--campo-fondo);
   }
-  button.primario { background: var(--azul-claro); color: #fff; }
-  button.primario:hover { background: var(--azul); }
-  button.primario:disabled { opacity: .55; cursor: default; }
-  button.neutro { background: transparent; color: var(--azul-claro); border: 1px solid var(--borde); }
+  .dropzone:hover, .dropzone.drag { border-color: var(--azul-claro); background: var(--celeste); }
+  .dropzone svg { width: 30px; height: 30px; stroke: var(--azul-claro); margin-bottom: 6px; }
+  .dropzone .dz-txt { font-size: 14px; color: var(--texto); font-weight: 600; }
+  .dropzone .dz-sub { font-size: 12px; color: var(--texto-sec); margin-top: 3px; }
+  .lista-archivos { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .archivo-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--neu-fondo); border-radius: 8px;
+    padding: 8px 12px; font-size: 13px;
+  }
+  .archivo-item .nom { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto); }
+  .archivo-item .peso { color: var(--texto-sec); font-size: 12px; white-space: nowrap; }
+  .archivo-item .quitar {
+    background: none; border: 0; cursor: pointer; color: var(--mal-texto);
+    font-size: 18px; line-height: 1; padding: 0 2px;
+  }
+
+  .acciones { margin-top: 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button.btn {
+    font: inherit; font-weight: 650; font-size: 15px;
+    border: 0; border-radius: 9px; padding: 13px 28px; cursor: pointer;
+    transition: background .15s, opacity .15s, transform .1s;
+  }
+  button.btn:active { transform: translateY(1px); }
+  .btn.primario { background: var(--azul-claro); color: #fff; }
+  .btn.primario:hover { background: var(--azul-med); }
+  .btn.primario:disabled { opacity: .55; cursor: default; }
+  .btn.verde { background: var(--verde); color: #fff; }
+  .btn.verde:hover { filter: brightness(.94); }
+  .btn.neutro { background: transparent; color: var(--azul-claro); border: 1px solid var(--borde); }
+  .btn.neutro:hover { background: var(--neu-fondo); }
 
   .nota-legal {
-    font-size: 12px;
-    color: var(--texto-sec);
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--borde);
+    font-size: 12px; color: var(--texto-sec);
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--borde);
     line-height: 1.6;
   }
 
-  .aviso {
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    font-size: 14px;
-    display: none;
-  }
+  .aviso { border-radius: 9px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; display: none; }
   .aviso.visible { display: block; }
   .aviso.mal { background: var(--mal-fondo); color: var(--mal-texto); border: 1px solid var(--mal-borde); }
-
   .lista-errores { margin: 8px 0 0; padding-left: 20px; }
   .lista-errores li { margin: 2px 0; }
 
-  /* Pantalla de éxito */
-  .exito { text-align: center; padding: 20px 10px; }
+  /* ===================== ÉXITO ===================== */
+  .exito { text-align: center; padding: 16px 8px; }
   .exito .check {
     width: 64px; height: 64px; line-height: 64px;
     background: var(--ok-fondo); color: var(--ok-borde);
     border-radius: 50%; margin: 0 auto 18px; font-size: 34px;
   }
   .exito h2 { margin: 0 0 8px; color: var(--azul-claro); font-size: 22px; }
-  .exito p { color: var(--texto-sec); font-size: 15px; margin: 0 0 20px; }
+  .exito > p { color: var(--texto-sec); font-size: 15px; margin: 0 0 20px; }
   .nro-caja {
-    background: var(--ok-fondo);
-    border: 1px solid var(--ok-borde);
-    border-radius: 10px;
-    padding: 22px;
-    margin: 0 auto 22px;
-    max-width: 360px;
+    background: var(--celeste); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 20px; margin: 0 auto 20px; max-width: 380px;
   }
-  .nro-caja .et { font-size: 12px; letter-spacing: 1px; color: var(--ok-texto); opacity: .85; }
+  .nro-caja .et { font-size: 11px; letter-spacing: 1px; color: var(--azul-claro); }
   .nro-caja .nro {
-    font-size: 30px; font-weight: 700; color: var(--ok-texto);
+    font-size: 28px; font-weight: 800; color: var(--azul);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    margin-top: 8px; word-break: break-all;
+    margin-top: 6px; word-break: break-all; letter-spacing: .5px;
   }
-  .exito .detalle { font-size: 14px; color: var(--texto-sec); margin-bottom: 24px; }
+  :root[data-theme="dark"] .nro-caja .nro { color: #cfe0f2; }
+  .copiar {
+    margin-top: 10px; font-size: 12px; background: none; border: 0;
+    color: var(--azul-claro); cursor: pointer; font-weight: 600;
+  }
+  .exito .detalle { font-size: 14px; color: var(--texto-sec); margin-bottom: 22px; }
+
+  /* ===================== CONSULTA / SEGUIMIENTO ===================== */
+  .buscador { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .buscador .campo { flex: 1; min-width: 200px; }
+  .buscador input { text-transform: uppercase; letter-spacing: .5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+  .resultado-tr { margin-top: 22px; }
+
+  .tr-cab {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 16px; border-bottom: 1px solid var(--borde); margin-bottom: 16px;
+  }
+  .tr-cab .nro2 {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 20px; font-weight: 800; color: var(--azul);
+  }
+  :root[data-theme="dark"] .tr-cab .nro2 { color: #cfe0f2; }
+  .tr-cab .tipo2 { font-size: 14px; color: var(--texto-sec); margin-top: 2px; }
+
+  .sello {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .3px;
+  }
+  .sello.ok  { background: var(--ok-fondo);  color: var(--ok-texto); }
+  .sello.mal { background: var(--mal-fondo); color: var(--mal-texto); }
+  .sello.avi { background: var(--avi-fondo); color: var(--avi-texto); }
+  .sello.neu { background: var(--neu-fondo); color: var(--neu-texto); }
+
+  .datos-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-bottom: 8px; }
+  @media (max-width: 580px) { .datos-tr { grid-template-columns: 1fr; } }
+  .dato-tr { font-size: 14px; }
+  .dato-tr .k { color: var(--texto-sec); font-size: 12px; }
+  .dato-tr .v { color: var(--texto); font-weight: 600; }
+
+  /* Línea de pasos (timeline) */
+  .pasos-wrap { margin-top: 22px; }
+  .pasos-wrap h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: var(--azul-claro); margin: 0 0 14px; }
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 10px; top: 4px; bottom: 4px;
+    width: 2px; background: var(--borde);
+  }
+  .paso {
+    position: relative; padding: 0 0 20px 0;
+  }
+  .paso:last-child { padding-bottom: 0; }
+  .paso .punto {
+    position: absolute; left: -30px; top: 0;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--tarjeta); border: 2px solid var(--borde);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--texto-sec);
+  }
+  .paso.cumplido .punto { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .paso.curso .punto { background: var(--dorado); border-color: var(--dorado); color: #fff; animation: pulso 1.8s infinite; }
+  .paso.omitido .punto { opacity: .5; }
+  @keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(201,162,63,.5); } 50% { box-shadow: 0 0 0 6px rgba(201,162,63,0); } }
+  .paso .p-nom { font-size: 15px; font-weight: 650; color: var(--texto); }
+  .paso.curso .p-nom { color: var(--azul); }
+  :root[data-theme="dark"] .paso.curso .p-nom { color: var(--azul-claro); }
+  .paso.omitido .p-nom { color: var(--texto-sec); text-decoration: line-through; }
+  .paso .p-meta { font-size: 13px; color: var(--texto-sec); margin-top: 2px; }
+  .paso .p-aqui {
+    display: inline-block; margin-top: 6px;
+    background: var(--avi-fondo); color: var(--avi-texto);
+    font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  }
+
+  .progreso-barra { height: 8px; background: var(--neu-fondo); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
+  .progreso-fill { height: 100%; background: linear-gradient(90deg, var(--verde), var(--azul-claro)); border-radius: 999px; transition: width .4s; }
+
+  .obs-box {
+    background: var(--avi-fondo); border-left: 4px solid var(--avi-borde);
+    border-radius: 8px; padding: 12px 16px; margin-top: 18px; font-size: 14px; color: var(--avi-texto);
+  }
 
   footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--texto-sec);
-    padding: 24px 20px 32px;
+    text-align: center; font-size: 12px; color: var(--texto-sec);
+    padding: 24px 20px 32px; line-height: 1.6;
   }
-
   .oculto { display: none !important; }
+  .cargando { text-align: center; color: var(--texto-sec); padding: 30px; font-size: 14px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div class="uni">UNIVERSIDAD NACIONAL DE SANTIAGO DEL ESTERO</div>
-    <div class="fac">Facultad de Ciencias Exactas y Tecnologías</div>
-    <div class="mesa">Mesa de Entradas · Presentación de trámites</div>
+    <div class="escudo">FCEyT</div>
+    <div class="header-txt">
+      <div class="uni">Universidad Nacional de Santiago del Estero</div>
+      <div class="fac">Facultad de Ciencias Exactas y Tecnologías</div>
+      <div class="mesa">Mesa de Entradas · Portal de trámites</div>
+    </div>
   </div>
 </header>
 
 <main>
-  <!-- ================= FORMULARIO ================= -->
-  <div id="pantalla-form">
-    <div class="intro">
-      Complete este formulario para iniciar un trámite ante la Facultad. Al finalizar recibirá un
-      <strong>número de seguimiento</strong> con el que podrá consultar su estado. Los campos marcados
-      con <span style="color:var(--req)">*</span> son obligatorios.
+
+  <!-- ============ PANTALLA 1 · BIENVENIDA ============ -->
+  <section id="p-inicio" class="pantalla activa">
+    <div class="bienvenida-intro">
+      <h1>Bienvenido/a</h1>
+      <p>Desde este portal puede iniciar un trámite ante la Facultad o consultar el estado de uno que ya presentó. ¿Qué desea hacer?</p>
     </div>
 
-    <div class="tarjeta">
-      <h1>Nuevo trámite</h1>
-      <p class="sub">Docentes, no docentes, estudiantes, graduados y público en general.</p>
-
-      <div id="aviso" class="aviso mal"></div>
-
-      <form id="form" novalidate>
-        <!-- TRÁMITE -->
-        <fieldset>
-          <legend>Trámite</legend>
-          <div class="grid">
-            <div class="campo ancho">
-              <label for="tipo">Tipo de trámite <span class="req">*</span></label>
-              <select id="tipo" name="tipo">
-                <option value="">— elegir —</option>
-              </select>
-              <div class="ayuda" id="tipoAyuda"></div>
-            </div>
-            <div class="campo ancho">
-              <label for="asunto">Asunto <span class="req">*</span></label>
-              <input id="asunto" name="asunto" maxlength="200" placeholder="Resumen breve del trámite">
-              <div class="contador"><span id="cntAsunto">0</span>/200</div>
-            </div>
-            <div class="campo ancho">
-              <label for="detalle">Descripción / detalle <span class="req">*</span></label>
-              <textarea id="detalle" name="detalle" maxlength="2000"
-                placeholder="Describa su solicitud con el mayor detalle posible."></textarea>
-              <div class="contador"><span id="cntDetalle">0</span>/2000</div>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- SOLICITANTE -->
-        <fieldset>
-          <legend>Datos del solicitante</legend>
-          <div class="grid">
-            <div class="campo ancho">
-              <label for="claustro">Condición <span class="req">*</span></label>
-              <select id="claustro" name="claustro">
-                <option value="">— elegir —</option>
-                <option value="DOCENTE">Docente</option>
-                <option value="NODOCENTE">No docente</option>
-                <option value="ESTUDIANTE">Estudiante</option>
-                <option value="GRADUADO">Graduado</option>
-                <option value="EXTERNO">Externo / Público general</option>
-              </select>
-            </div>
-            <div class="campo ancho">
-              <label for="nombre">Apellido y nombre <span class="req">*</span></label>
-              <input id="nombre" name="nombre" maxlength="200" placeholder="Pérez, Juan Carlos">
-            </div>
-            <div class="campo">
-              <label for="dni">DNI <span class="req">*</span></label>
-              <input id="dni" name="dni" inputmode="numeric" maxlength="11"
-                placeholder="Sin puntos ni guiones">
-            </div>
-            <div class="campo">
-              <label for="legajo">Legajo</label>
-              <input id="legajo" name="legajo" maxlength="20" placeholder="Si corresponde">
-            </div>
-            <div class="campo">
-              <label for="email">Correo electrónico <span class="req">*</span></label>
-              <input id="email" name="email" type="email" maxlength="150"
-                placeholder="nombre@correo.com">
-              <div class="ayuda">Allí recibirá el acuse y las novedades del trámite.</div>
-            </div>
-            <div class="campo">
-              <label for="celular">Teléfono / celular <span class="req">*</span></label>
-              <input id="celular" name="celular" inputmode="tel" maxlength="40"
-                placeholder="Ej. 385 4...">
-            </div>
-            <div class="campo ancho" id="campoCarrera">
-              <label for="carrera">Carrera</label>
-              <input id="carrera" name="carrera" maxlength="150"
-                placeholder="Solo si es estudiante o graduado">
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- DECLARACIÓN -->
-        <fieldset>
-          <legend>Declaración</legend>
-          <div class="campo">
-            <label class="check" style="display:flex;align-items:flex-start;gap:10px;font-weight:normal;font-size:14px">
-              <input type="checkbox" id="declara" style="width:auto;margin-top:3px">
-              <span>Declaro bajo juramento que los datos consignados son correctos y que la
-              documentación que oportunamente presente es auténtica. <span class="req">*</span></span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="acciones">
-          <button type="submit" class="primario" id="btnEnviar">Presentar trámite</button>
-          <button type="button" class="neutro" id="btnLimpiar">Limpiar</button>
+    <div class="opciones">
+      <div class="opcion iniciar" data-ir="p-nuevo">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         </div>
+        <h2>Iniciar un trámite</h2>
+        <p>Presentá una nota, solicitud o pedido con su documentación.</p>
+      </div>
 
-        <div class="nota-legal">
-          <strong>Importante:</strong> la recepción de este formulario no constituye ingreso formal
-          hasta su asiento en el sistema oficial de la Facultad. Mesa de Entradas revisará su
-          presentación durante el horario administrativo y le asignará el número de expediente
-          correspondiente, del que será notificado por correo electrónico.
+      <div class="opcion consultar" data-ir="p-consulta">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= ÉXITO ================= -->
-  <div id="pantalla-exito" class="oculto">
-    <div class="tarjeta">
-      <div class="exito">
-        <div class="check">&#10003;</div>
-        <h2>Trámite presentado correctamente</h2>
-        <p id="exitoMsg">Guarde este número para hacer el seguimiento de su trámite.</p>
-        <div class="nro-caja">
-          <div class="et">NÚMERO DE TRÁMITE</div>
-          <div class="nro" id="exitoNro">—</div>
-        </div>
-        <div class="detalle" id="exitoDet"></div>
-        <button type="button" class="primario" id="btnOtro">Presentar otro trámite</button>
+        <h2>Consultar un trámite</h2>
+        <p>Seguí el estado y los pasos de un trámite ya presentado.</p>
       </div>
     </div>
-  </div>
+
+    <div class="ayuda-pie">
+      <strong>¿Primera vez?</strong> Al presentar un trámite recibirá un número de seguimiento
+      (por ejemplo <em>TR-2026-00123</em>). Guárdelo: con ese número podrá consultar su estado cuando quiera.
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 2 · NUEVO TRÁMITE ============ -->
+  <section id="p-nuevo" class="pantalla">
+    <button class="volver" data-ir="p-inicio">← Volver al inicio</button>
+
+    <div id="nuevo-form">
+      <div class="intro">
+        Complete el formulario para iniciar un trámite. Al finalizar recibirá un
+        <strong>número de seguimiento</strong>. Los campos con <span style="color:var(--req)">*</span> son obligatorios.
+      </div>
+
+      <div class="tarjeta">
+        <h1 class="titulo">Nuevo trámite</h1>
+        <p class="sub">Docentes, no docentes, estudiantes, graduados y público en general.</p>
+
+        <div id="aviso" class="aviso mal"></div>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>Trámite</legend>
+            <div class="grid">
+              <div class="campo ancho">
+                <label for="tipo">Tipo de trámite <span class="req">*</span></label>
+                <select id="tipo" name="tipo"><option value="">— elegir —</option></select>
+                <div class="ayuda" id="tipoAyuda"></div>
+              </div>
+              <div class="campo ancho">
+                <label for="asunto">Asunto <span class="req">*</span></label>
+                <input id="asunto" name="asunto" maxlength="200" placeholder="Resumen breve del trámite">
+                <div class="contador"><span id="cntAsunto">0</span>/200</div>
+              </div>
+              <div class="campo ancho">
+                <label for="detalle">Descripción / detalle <span class="req">*</span></label>
+                <textarea id="detalle" name="detalle" maxlength="2000" placeholder="Describa su solicitud con el mayor detalle posible."></textarea>
+                <div class="contador"><span id="cntDetalle">0</span>/2000</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Datos del solicitante</legend>
+            <div class="grid">
+              <div class="campo ancho">
+                <label for="claustro">Condición <span class="req">*</span></label>
+                <select id="claustro" name="claustro">
+                  <option value="">— elegir —</option>
+                  <option value="DOCENTE">Docente</option>
+                  <option value="NODOCENTE">No docente</option>
+                  <option value="ESTUDIANTE">Estudiante</option>
+                  <option value="GRADUADO">Graduado</option>
+                  <option value="EXTERNO">Externo / Público general</option>
+                </select>
+              </div>
+              <div class="campo ancho">
+                <label for="nombre">Apellido y nombre <span class="req">*</span></label>
+                <input id="nombre" name="nombre" maxlength="200" placeholder="Pérez, Juan Carlos">
+              </div>
+              <div class="campo">
+                <label for="dni">DNI <span class="req">*</span></label>
+                <input id="dni" name="dni" inputmode="numeric" maxlength="11" placeholder="Sin puntos ni guiones">
+              </div>
+              <div class="campo">
+                <label for="legajo">Legajo</label>
+                <input id="legajo" name="legajo" maxlength="20" placeholder="Si corresponde">
+              </div>
+              <div class="campo">
+                <label for="email">Correo electrónico <span class="req">*</span></label>
+                <input id="email" name="email" type="email" maxlength="150" placeholder="nombre@correo.com">
+                <div class="ayuda">Allí recibirá el acuse y las novedades.</div>
+              </div>
+              <div class="campo">
+                <label for="celular">Teléfono / celular <span class="req">*</span></label>
+                <input id="celular" name="celular" inputmode="tel" maxlength="40" placeholder="Ej. 385 4...">
+              </div>
+              <div class="campo ancho">
+                <label for="carrera">Carrera</label>
+                <input id="carrera" name="carrera" maxlength="150" placeholder="Solo si es estudiante o graduado">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Documentación adjunta</legend>
+            <div class="dropzone" id="dropzone">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>
+              <div class="dz-txt">Arrastrá archivos acá o hacé clic para elegir</div>
+              <div class="dz-sub">PDF, imágenes o Word · hasta 10 MB cada uno · máximo 5 archivos</div>
+              <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none">
+            </div>
+            <div class="lista-archivos" id="listaArchivos"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Declaración</legend>
+            <div class="campo">
+              <label style="display:flex;align-items:flex-start;gap:10px;font-weight:normal;font-size:14px">
+                <input type="checkbox" id="declara" style="width:auto;margin-top:3px">
+                <span>Declaro bajo juramento que los datos consignados son correctos y que la documentación adjunta es auténtica. <span class="req">*</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button type="submit" class="btn primario" id="btnEnviar">Presentar trámite</button>
+            <button type="button" class="btn neutro" id="btnLimpiar">Limpiar</button>
+          </div>
+
+          <div class="nota-legal">
+            <strong>Importante:</strong> la recepción de este formulario no constituye ingreso formal
+            hasta su asiento en el sistema oficial de la Facultad. Mesa de Entradas revisará su
+            presentación durante el horario administrativo y le asignará el número de expediente
+            correspondiente, del que será notificado por correo electrónico.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Éxito del alta -->
+    <div id="nuevo-exito" class="oculto">
+      <div class="tarjeta">
+        <div class="exito">
+          <div class="check">&#10003;</div>
+          <h2>Trámite presentado correctamente</h2>
+          <p>Guarde este número para hacer el seguimiento de su trámite.</p>
+          <div class="nro-caja">
+            <div class="et">NÚMERO DE TRÁMITE</div>
+            <div class="nro" id="exitoNro">—</div>
+            <button class="copiar" id="btnCopiar">Copiar número</button>
+          </div>
+          <div class="detalle" id="exitoDet"></div>
+          <div class="acciones" style="justify-content:center">
+            <button type="button" class="btn verde" id="btnVerEstado">Ver estado del trámite</button>
+            <button type="button" class="btn neutro" id="btnOtro">Presentar otro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 3 · CONSULTA ============ -->
+  <section id="p-consulta" class="pantalla">
+    <button class="volver" data-ir="p-inicio">← Volver al inicio</button>
+
+    <div class="intro">
+      Ingresá el número de trámite que recibiste al presentarlo (por ejemplo <strong>TR-2026-00123</strong>)
+      para ver su estado y en qué etapa se encuentra.
+    </div>
+
+    <div class="tarjeta">
+      <h1 class="titulo">Consultar un trámite</h1>
+      <p class="sub">Seguimiento del estado y los pasos de tu presentación.</p>
+
+      <div id="avisoC" class="aviso mal"></div>
+
+      <form id="formConsulta" novalidate>
+        <div class="buscador">
+          <div class="campo">
+            <label for="nroConsulta">Número de trámite <span class="req">*</span></label>
+            <input id="nroConsulta" name="nroConsulta" placeholder="TR-2026-00123" autocomplete="off">
+          </div>
+          <button type="submit" class="btn verde" id="btnConsultar">Consultar</button>
+        </div>
+      </form>
+
+      <div id="resultadoConsulta" class="resultado-tr"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   Facultad de Ciencias Exactas y Tecnologías — UNSE<br>
-  Av. Belgrano (S) 1912, Santiago del Estero
+  Av. Belgrano (S) 1912, Santiago del Estero · Mesa de Entradas
 </footer>
 
 <script>
@@ -402,11 +613,16 @@
   "use strict";
 
   /* ======================= CONFIGURACIÓN ======================= */
-  var ENDPOINT = "https://n8n.ditomatto.com.ar/api/me02-iniciar";
-  var ORIGEN = "Formulario web público";
+  var BASE       = "https://n8n.ditomatto.com.ar/api";
+  var EP_INICIAR = BASE + "/me02-iniciar";   // ME-02
+  var EP_ADJUNTO = BASE + "/me09-adjunto";   // ME-09 (adjuntos)
+  var EP_CONSULTA= BASE + "/me10-consulta";  // ME-10 (consulta pública)
+  var ORIGEN     = "Formulario web público";
 
-  /* Lista fija de tipos. codigo = lo que espera me02-iniciar (tipo_codigo).
-     Tomada de me.tipo_tramite (solo activos). Debe coincidir exacto. */
+  var MAX_ARCHIVOS = 5;
+  var MAX_BYTES    = 10 * 1024 * 1024; // 10 MB
+
+  /* Lista fija de tipos (me.tipo_tramite, solo activos). */
   var TIPOS = [
     { grupo: "Trámites académicos", items: [
       { cod: "EQUIVALENCIA",    nombre: "Equivalencia de materias" },
@@ -427,12 +643,10 @@
       { cod: "AUSPICIO",        nombre: "Auspicio institucional" }
     ]},
     { grupo: "Notas y notificaciones", items: [
-      { cod: "NOTA_GENERICA",   nombre: "Nota general" },
+      { cod: "NOTA_GENERICA",    nombre: "Nota general" },
       { cod: "NOTIF_RESOLUCION", nombre: "Notificación de resolución de decanato" }
     ]}
   ];
-
-  /* Ayuda contextual opcional por tipo. */
   var AYUDA = {
     "EQUIVALENCIA": "Suele requerir certificado analítico y programas de las materias.",
     "PRORROGA_TFG": "Indique el motivo de la prórroga y la nueva fecha estimada.",
@@ -440,98 +654,113 @@
     "PAGO_FACTURA": "Adjunte oportunamente la factura y la documentación de respaldo."
   };
 
+  var archivos = []; // {file, name, size}
+
   /* ======================= UTILIDADES ======================= */
   function $(id) { return document.getElementById(id); }
-
-  function avisar(texto, errores) {
-    var a = $("aviso");
-    var html = "<strong>" + texto + "</strong>";
-    if (errores && errores.length) {
-      html += '<ul class="lista-errores">' +
-        errores.map(function (e) { return "<li>" + e + "</li>"; }).join("") + "</ul>";
-    }
-    a.innerHTML = html;
-    a.classList.add("visible");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  function limpiarAviso() { $("aviso").classList.remove("visible"); }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
   function dia(v) {
-    if (!v) return "";
+    if (!v) return "—";
     var s = String(v).slice(0, 10);
     return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.split("-").reverse().join("/") : String(v);
+  }
+  function pesoFmt(b) {
+    if (b < 1024) return b + " B";
+    if (b < 1048576) return (b/1024).toFixed(0) + " KB";
+    return (b/1048576).toFixed(1) + " MB";
+  }
+  function avisar(cont, texto, errores) {
+    var a = $(cont);
+    var html = "<strong>" + esc(texto) + "</strong>";
+    if (errores && errores.length)
+      html += '<ul class="lista-errores">' + errores.map(function(e){return "<li>"+esc(e)+"</li>";}).join("") + "</ul>";
+    a.innerHTML = html; a.classList.add("visible");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function limpiarAviso(cont){ $(cont).classList.remove("visible"); }
+
+  /* ======================= NAVEGACIÓN ======================= */
+  function ir(id) {
+    [].forEach.call(document.querySelectorAll(".pantalla"), function (s) {
+      s.classList.toggle("activa", s.id === id);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   /* ======================= POBLAR TIPOS ======================= */
   function poblarTipos() {
     var sel = $("tipo");
     TIPOS.forEach(function (g) {
-      var og = document.createElement("optgroup");
-      og.label = g.grupo;
+      var og = document.createElement("optgroup"); og.label = g.grupo;
       g.items.forEach(function (t) {
-        var o = document.createElement("option");
-        o.value = t.cod;
-        o.textContent = t.nombre;
+        var o = document.createElement("option"); o.value = t.cod; o.textContent = t.nombre;
         og.appendChild(o);
       });
       sel.appendChild(og);
     });
   }
 
-  /* ======================= VALIDACIÓN ======================= */
+  /* ======================= ADJUNTOS ======================= */
+  function pintarArchivos() {
+    var cont = $("listaArchivos");
+    cont.innerHTML = archivos.map(function (a, i) {
+      return '<div class="archivo-item">' +
+        '<span class="nom">' + esc(a.name) + '</span>' +
+        '<span class="peso">' + pesoFmt(a.size) + '</span>' +
+        '<button type="button" class="quitar" data-q="' + i + '" title="Quitar">&times;</button>' +
+      '</div>';
+    }).join("");
+  }
+  function agregarArchivos(fileList) {
+    var nuevos = Array.prototype.slice.call(fileList);
+    for (var i = 0; i < nuevos.length; i++) {
+      var f = nuevos[i];
+      if (archivos.length >= MAX_ARCHIVOS) { avisar("aviso", "Máximo " + MAX_ARCHIVOS + " archivos."); break; }
+      if (f.size > MAX_BYTES) { avisar("aviso", 'El archivo "' + f.name + '" supera los 10 MB.'); continue; }
+      archivos.push({ file: f, name: f.name, size: f.size });
+    }
+    pintarArchivos();
+  }
+  function leerBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () {
+        var res = r.result || "";
+        var coma = res.indexOf(",");
+        resolve(coma >= 0 ? res.slice(coma + 1) : res);
+      };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  /* ======================= VALIDAR NUEVO ======================= */
   function validar() {
     var errores = [];
-    [].forEach.call(document.querySelectorAll(".err"), function (el) { el.classList.remove("err"); });
+    [].forEach.call(document.querySelectorAll(".err"), function (el){ el.classList.remove("err"); });
+    function req(id, et){ var el=$(id), v=(el.value||"").trim(); if(!v){errores.push("Falta completar: "+et+".");el.classList.add("err");return null;} return v; }
 
-    function req(id, etiqueta) {
-      var el = $(id), v = (el.value || "").trim();
-      if (!v) { errores.push("Falta completar: " + etiqueta + "."); el.classList.add("err"); return null; }
-      return v;
-    }
+    req("tipo","Tipo de trámite"); var asunto=req("asunto","Asunto"); var detalle=req("detalle","Descripción");
+    req("claustro","Condición"); req("nombre","Apellido y nombre");
+    var dni=req("dni","DNI"); var email=req("email","Correo electrónico"); var celular=req("celular","Teléfono");
 
-    var tipo = req("tipo", "Tipo de trámite");
-    var asunto = req("asunto", "Asunto");
-    var detalle = req("detalle", "Descripción");
-    var claustro = req("claustro", "Condición");
-    var nombre = req("nombre", "Apellido y nombre");
-    var dni = req("dni", "DNI");
-    var email = req("email", "Correo electrónico");
-    var celular = req("celular", "Teléfono");
-
-    if (asunto && asunto.length < 5) {
-      errores.push("El asunto es demasiado breve."); $("asunto").classList.add("err");
-    }
-    if (detalle && detalle.length < 20) {
-      errores.push("La descripción debe tener al menos 20 caracteres."); $("detalle").classList.add("err");
-    }
-    if (dni && !/^\d{7,9}$/.test(dni.replace(/\D/g, ""))) {
-      errores.push("El DNI debe tener entre 7 y 9 dígitos."); $("dni").classList.add("err");
-    }
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      errores.push("El correo electrónico no tiene un formato válido."); $("email").classList.add("err");
-    }
-    if (celular && celular.replace(/\D/g, "").length < 8) {
-      errores.push("El teléfono no parece válido."); $("celular").classList.add("err");
-    }
-    if (!$("declara").checked) {
-      errores.push("Debe aceptar la declaración jurada para continuar.");
-    }
-
+    if (asunto && asunto.length < 5){ errores.push("El asunto es demasiado breve."); $("asunto").classList.add("err"); }
+    if (detalle && detalle.length < 20){ errores.push("La descripción debe tener al menos 20 caracteres."); $("detalle").classList.add("err"); }
+    if (dni && !/^\d{7,9}$/.test(dni.replace(/\D/g,""))){ errores.push("El DNI debe tener entre 7 y 9 dígitos."); $("dni").classList.add("err"); }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ errores.push("El correo no tiene un formato válido."); $("email").classList.add("err"); }
+    if (celular && celular.replace(/\D/g,"").length < 8){ errores.push("El teléfono no parece válido."); $("celular").classList.add("err"); }
+    if (!$("declara").checked) errores.push("Debe aceptar la declaración jurada para continuar.");
     return errores;
   }
 
-  /* ======================= ENVÍO ======================= */
+  /* ======================= ENVIAR NUEVO ======================= */
   function enviar() {
-    limpiarAviso();
+    limpiarAviso("aviso");
     var errores = validar();
-    if (errores.length) {
-      avisar("Revise los siguientes campos:", errores);
-      return;
-    }
+    if (errores.length) { avisar("aviso", "Revise los siguientes campos:", errores); return; }
 
-    var btn = $("btnEnviar");
-    btn.disabled = true;
-    btn.textContent = "Enviando…";
+    var btn = $("btnEnviar"); btn.disabled = true; btn.textContent = "Enviando…";
 
     var payload = {
       tipo_codigo: $("tipo").value,
@@ -547,55 +776,188 @@
       origen_presentacion: ORIGEN
     };
 
-    fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+    fetch(EP_INICIAR, {
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     }).then(function (r) {
       return r.text().then(function (txt) {
         var datos;
         try { datos = txt ? JSON.parse(txt) : {}; }
         catch (e) { throw new Error("El servidor respondió de forma inesperada. Intente más tarde."); }
-        if (!r.ok || datos.ok === false || datos.error) {
+        if (!r.ok || datos.ok === false || datos.error)
           throw new Error(datos.mensaje || datos.error || ("Error del servidor (" + r.status + ")."));
-        }
         var d = Array.isArray(datos) ? (datos[0] && datos[0].json ? datos[0].json : datos[0]) : datos;
-        mostrarExito(d);
+        return subirAdjuntos(d);
       });
+    }).then(function (d) {
+      mostrarExito(d);
     }).catch(function (e) {
-      if (e instanceof TypeError) {
-        avisar("No se pudo contactar con el servidor. Verifique su conexión e intente nuevamente.");
-      } else {
-        avisar(e.message);
-      }
-    }).then(function () {
-      btn.disabled = false;
-      btn.textContent = "Presentar trámite";
+      if (e instanceof TypeError) avisar("aviso", "No se pudo contactar con el servidor. Verifique su conexión e intente nuevamente.");
+      else avisar("aviso", e.message);
+      btn.disabled = false; btn.textContent = "Presentar trámite";
+    });
+  }
+
+  /* Sube los adjuntos (si hay) uno por uno a ME-09. No frena el alta si falla uno. */
+  function subirAdjuntos(d) {
+    if (!archivos.length || !d || !d.id_tramite) return Promise.resolve(d);
+    var btn = $("btnEnviar");
+    var total = archivos.length, hechos = 0;
+    btn.textContent = "Subiendo archivos…";
+
+    return archivos.reduce(function (cadena, a) {
+      return cadena.then(function () {
+        return leerBase64(a.file).then(function (b64) {
+          return fetch(EP_ADJUNTO, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id_tramite: d.id_tramite,
+              nombre: a.name,
+              mime: a.file.type || "application/octet-stream",
+              tamano: a.size,
+              base64: b64
+            })
+          }).then(function(){ hechos++; btn.textContent = "Subiendo archivos… (" + hechos + "/" + total + ")"; })
+            .catch(function(){ /* adjunto que falla no frena el trámite */ });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      d.adjuntos_subidos = hechos; d.adjuntos_total = total; return d;
     });
   }
 
   function mostrarExito(d) {
     $("exitoNro").textContent = d && d.nro_tramite ? d.nro_tramite : "(ver correo)";
-    if (d && d.mensaje) $("exitoMsg").textContent = d.mensaje;
     var det = [];
     if (d && d.fecha_limite) det.push("Plazo estimado de resolución: " + dia(d.fecha_limite) + ".");
+    if (d && d.adjuntos_total) det.push(d.adjuntos_subidos + " de " + d.adjuntos_total + " archivo(s) adjuntado(s).");
     det.push("Le enviamos un acuse de recibo a su correo electrónico.");
     $("exitoDet").textContent = det.join(" ");
-    $("pantalla-form").classList.add("oculto");
-    $("pantalla-exito").classList.remove("oculto");
+    $("btnVerEstado").dataset.nro = d && d.nro_tramite ? d.nro_tramite : "";
+    $("nuevo-form").classList.add("oculto");
+    $("nuevo-exito").classList.remove("oculto");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function reiniciar() {
+  function reiniciarNuevo() {
     $("form").reset();
-    $("cntAsunto").textContent = "0";
-    $("cntDetalle").textContent = "0";
-    $("tipoAyuda").textContent = "";
-    [].forEach.call(document.querySelectorAll(".err"), function (el) { el.classList.remove("err"); });
-    $("pantalla-exito").classList.add("oculto");
-    $("pantalla-form").classList.remove("oculto");
-    limpiarAviso();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    archivos = []; pintarArchivos();
+    $("cntAsunto").textContent = "0"; $("cntDetalle").textContent = "0"; $("tipoAyuda").textContent = "";
+    [].forEach.call(document.querySelectorAll(".err"), function (el){ el.classList.remove("err"); });
+    $("nuevo-exito").classList.add("oculto"); $("nuevo-form").classList.remove("oculto");
+    limpiarAviso("aviso");
+    var b = $("btnEnviar"); b.disabled = false; b.textContent = "Presentar trámite";
+  }
+
+  /* ======================= CONSULTA / SEGUIMIENTO ======================= */
+  function selloEstado(e) {
+    var malos  = ["RECHAZADO","DESISTIDO","OBSERVADO","VENCIDO"];
+    var buenos = ["ARCHIVADO","RESUELTO","NOTIFICADO","CUMPLIDO","VIGENTE"];
+    var c = malos.indexOf(e)>=0 ? "mal" : (buenos.indexOf(e)>=0 ? "ok" : "avi");
+    return '<span class="sello '+c+'">'+esc(String(e).replace(/_/g," "))+'</span>';
+  }
+  function estadoLegible(e) {
+    var m = {
+      "PRESENTADO":"Presentado — pendiente de recepción",
+      "EN_TRAMITE":"En trámite",
+      "OBSERVADO":"Observado — requiere acción del solicitante",
+      "ARCHIVADO":"Finalizado / Archivado",
+      "DESISTIDO":"Dado de baja"
+    };
+    return m[e] || e;
+  }
+
+  function consultar() {
+    limpiarAviso("avisoC");
+    var nro = $("nroConsulta").value.trim().toUpperCase();
+    if (!nro) { avisar("avisoC", "Ingresá el número de trámite."); return; }
+
+    var btn = $("btnConsultar"); btn.disabled = true; btn.textContent = "Buscando…";
+    $("resultadoConsulta").innerHTML = '<div class="cargando">Buscando el trámite…</div>';
+
+    fetch(EP_CONSULTA, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nro_tramite: nro })
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var datos;
+        try { datos = txt ? JSON.parse(txt) : {}; }
+        catch (e) { throw new Error("El servidor respondió de forma inesperada."); }
+        var d = Array.isArray(datos) ? (datos[0] && datos[0].json ? datos[0].json : datos[0]) : datos;
+        if (!r.ok || !d || d.ok === false || d.error || !d.nro_tramite)
+          throw new Error((d && (d.mensaje || d.error)) || "No se encontró un trámite con ese número. Verificá que esté bien escrito.");
+        pintarResultado(d);
+      });
+    }).catch(function (e) {
+      $("resultadoConsulta").innerHTML = "";
+      if (e instanceof TypeError) avisar("avisoC", "No se pudo contactar con el servidor. Intentá nuevamente.");
+      else avisar("avisoC", e.message);
+    }).then(function () {
+      btn.disabled = false; btn.textContent = "Consultar";
+    });
+  }
+
+  function pintarResultado(d) {
+    var pasos = Array.isArray(d.pasos) ? d.pasos : [];
+    var cumplidos = pasos.filter(function(p){ return p.estado === "CUMPLIDO"; }).length;
+    var totalReal = pasos.filter(function(p){ return p.estado !== "OMITIDO"; }).length || pasos.length;
+    var pct = totalReal ? Math.round((cumplidos / totalReal) * 100) : 0;
+
+    var html = '<div class="tr-cab">' +
+        '<div><div class="nro2">' + esc(d.nro_tramite) + '</div>' +
+          '<div class="tipo2">' + esc(d.tipo || "") + (d.asunto ? " — " + esc(d.asunto) : "") + '</div></div>' +
+        '<div style="text-align:right">' + selloEstado(d.estado) +
+          (d.vencido ? ' <span class="sello mal">fuera de plazo</span>' : '') + '</div>' +
+      '</div>';
+
+    html += '<div class="datos-tr">' +
+      dato("Solicitante", d.solicitante) +
+      dato("Presentado el", dia(d.fecha_presentacion)) +
+      dato("Área actual", d.area_actual || "—") +
+      dato("Estado", estadoLegible(d.estado)) +
+      (d.fecha_limite ? dato("Plazo estimado", dia(d.fecha_limite)) : "") +
+      (d.nro_comdoc ? dato("Expediente", d.nro_comdoc) : "") +
+    '</div>';
+
+    if (totalReal) {
+      html += '<div class="progreso-barra"><div class="progreso-fill" style="width:' + pct + '%"></div></div>' +
+              '<div style="font-size:12px;color:var(--texto-sec);text-align:right">' + cumplidos + ' de ' + totalReal + ' pasos completados</div>';
+    }
+
+    if (d.estado === "OBSERVADO" && d.observaciones) {
+      html += '<div class="obs-box"><strong>Su trámite fue observado.</strong><br>' + esc(d.observaciones) +
+              '<br><br>Regularice lo indicado y comuníquese con Mesa de Entradas.</div>';
+    }
+
+    if (pasos.length) {
+      html += '<div class="pasos-wrap"><h3>Circuito del trámite</h3><div class="timeline">';
+      pasos.forEach(function (p) {
+        var cls = p.estado === "CUMPLIDO" ? "cumplido" : (p.estado === "EN_CURSO" ? "curso" : (p.estado === "OMITIDO" ? "omitido" : ""));
+        var simbolo = p.estado === "CUMPLIDO" ? "&#10003;" : (p.estado === "OMITIDO" ? "–" : String(p.orden || ""));
+        html += '<div class="paso ' + cls + '">' +
+          '<div class="punto">' + simbolo + '</div>' +
+          '<div class="p-nom">' + esc(p.nombre) + '</div>' +
+          '<div class="p-meta">' + esc(p.area || "") +
+            (p.estado === "CUMPLIDO" && p.fecha_cumplido ? " · completado el " + dia(p.fecha_cumplido) : "") +
+            (p.estado === "EN_CURSO" ? " · en curso" : "") +
+            (p.estado === "PENDIENTE" ? " · pendiente" : "") +
+            (p.estado === "OMITIDO" ? " · no aplicó" : "") + '</div>' +
+          (p.estado === "EN_CURSO" ? '<span class="p-aqui">Su trámite está acá</span>' : "") +
+        '</div>';
+      });
+      html += '</div></div>';
+    }
+
+    html += '<div class="acciones"><button type="button" class="btn neutro" id="btnOtraConsulta">Consultar otro trámite</button></div>';
+
+    $("resultadoConsulta").innerHTML = html;
+    var bo = $("btnOtraConsulta");
+    if (bo) bo.onclick = function () {
+      $("nroConsulta").value = ""; $("resultadoConsulta").innerHTML = ""; $("nroConsulta").focus();
+    };
+  }
+  function dato(k, v) {
+    return '<div class="dato-tr"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>';
   }
 
   /* ======================= EVENTOS ======================= */
@@ -609,22 +971,46 @@
     contador("asunto", "cntAsunto");
     contador("detalle", "cntDetalle");
 
-    $("tipo").addEventListener("change", function () {
-      $("tipoAyuda").textContent = AYUDA[this.value] || "";
+    // Navegación por tarjetas / botones volver
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest("[data-ir]");
+      if (t) { ir(t.dataset.ir); if (t.dataset.ir === "p-nuevo") reiniciarNuevo(); }
     });
 
-    $("form").addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      enviar();
+    $("tipo").addEventListener("change", function () { $("tipoAyuda").textContent = AYUDA[this.value] || ""; });
+
+    // Nuevo trámite
+    $("form").addEventListener("submit", function (ev){ ev.preventDefault(); enviar(); });
+    $("btnLimpiar").addEventListener("click", reiniciarNuevo);
+    $("btnOtro").addEventListener("click", reiniciarNuevo);
+    $("btnVerEstado").addEventListener("click", function () {
+      var nro = this.dataset.nro;
+      ir("p-consulta");
+      if (nro) { $("nroConsulta").value = nro; consultar(); }
     });
-    $("btnLimpiar").addEventListener("click", reiniciar);
-    $("btnOtro").addEventListener("click", reiniciar);
+    $("btnCopiar").addEventListener("click", function () {
+      var nro = $("exitoNro").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(nro).then(function(){ var b=$("btnCopiar"); b.textContent="¡Copiado!"; setTimeout(function(){b.textContent="Copiar número";},1800); });
+    });
+
+    // Adjuntos
+    var dz = $("dropzone"), fi = $("fileInput");
+    dz.addEventListener("click", function(){ fi.click(); });
+    fi.addEventListener("change", function(){ agregarArchivos(fi.files); fi.value=""; });
+    dz.addEventListener("dragover", function(e){ e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave", function(){ dz.classList.remove("drag"); });
+    dz.addEventListener("drop", function(e){ e.preventDefault(); dz.classList.remove("drag"); if(e.dataTransfer && e.dataTransfer.files) agregarArchivos(e.dataTransfer.files); });
+    $("listaArchivos").addEventListener("click", function(e){
+      var q = e.target.closest("[data-q]");
+      if (q) { archivos.splice(parseInt(q.dataset.q,10),1); pintarArchivos(); }
+    });
+
+    // Consulta
+    $("formConsulta").addEventListener("submit", function(ev){ ev.preventDefault(); consultar(); });
   }
 
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", iniciar);
-  else
-    iniciar();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
 })();
 </script>
 </body>
